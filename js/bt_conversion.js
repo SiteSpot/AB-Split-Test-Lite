@@ -388,8 +388,11 @@ function abstPartnerConsentStatus() {
   if (window.Cookiebot && window.Cookiebot.consent) states.push(window.Cookiebot.consent.statistics === true);
   if (window.CookieConsent && typeof window.CookieConsent.acceptedCategory === 'function') states.push(window.CookieConsent.acceptedCategory('analytics') === true);
   if (typeof window.wp_has_consent === 'function') states.push(window.wp_has_consent('statistics') === true);
-  if (typeof window.getCkyCConsent === 'function') {
-    var consent = window.getCkyCConsent();
+  // CookieYes (cookie-law-info) exposes getCkyConsent() and no window.CookieYes object.
+  // It returns { categories: { analytics: bool, ... }, ... }; categories are keyed by
+  // category slug. A misspelt name reads as undefined and the branch silently dies.
+  if (typeof window.getCkyConsent === 'function') {
+    var consent = window.getCkyConsent();
     if (consent && consent.categories) states.push(consent.categories.analytics === true);
   }
   if (typeof window.cmplz_has_consent === 'function') states.push(window.cmplz_has_consent('statistics') === true);
