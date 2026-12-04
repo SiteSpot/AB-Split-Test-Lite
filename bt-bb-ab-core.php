@@ -2945,7 +2945,7 @@ if(! class_exists ( 'ABST_Tests'))
 
           'value' => max(0, min(100, $confidence)),
 
-          'left' => ($confidence > 0 && !empty($stats['has_sufficient_data']) && in_array($stats['blocked_by'] ?? '', ['', 'confidence'], true)) ? $confidence . '% to significance' : (($stats['blocked_by'] ?? '') === 'conversions' ? 'Collecting conversions' : 'Collecting data'),
+          'left' => ($confidence > 0 && !empty($stats['has_sufficient_data']) && in_array($stats['blocked_by'] ?? '', ['', 'confidence'], true)) ? $confidence . '% confidence' : (($stats['blocked_by'] ?? '') === 'conversions' ? 'Collecting conversions' : 'Collecting data'),
 
           'right' => ($time_remaining !== '' && $time_remaining !== 'Paused' && $time_remaining !== 'Complete') ? $time_remaining . ' left' : '',
 
@@ -2979,7 +2979,7 @@ if(! class_exists ( 'ABST_Tests'))
 
           'value' => max(0, min(100, $confidence)),
 
-          'left' => ($confidence > 0 && is_array($stats) && !empty($stats['has_sufficient_data']) && in_array($stats['blocked_by'] ?? '', ['', 'confidence'], true)) ? $confidence . '% to significance' : '', // right-hand label already says Paused
+          'left' => ($confidence > 0 && is_array($stats) && !empty($stats['has_sufficient_data']) && in_array($stats['blocked_by'] ?? '', ['', 'confidence'], true)) ? $confidence . '% confidence' : '', // right-hand label already says Paused
 
           'right' => 'Paused',
 
